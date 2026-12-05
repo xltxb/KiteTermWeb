@@ -291,14 +291,22 @@ export const DOWNLOADS: readonly PlatformDownload[] = [
   {
     id: "macos",
     label: "macOS",
-    requirement: "从源码构建需 Xcode 命令行工具、Rust、Node.js 与 pnpm；下面用 Homebrew 安装 Node.js 与 pnpm",
+    requirement: "从源码构建需 Xcode 命令行工具、Rust、Node.js 与 pnpm；下面用 Homebrew 安装 Node.js 与 pnpm，已装 Homebrew 可跳过第二步",
     installerLabel: "下载 .dmg",
     commands: [
       {
         title: "安装 Xcode 命令行工具与 Rust",
         command: "xcode-select --install; curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y",
       },
-      { title: "安装 Node.js 与 pnpm", command: "brew install node pnpm" },
+      {
+        // 干净的 macOS 没有 Homebrew,直接 brew install 会 command not found(PR #13 审查意见)
+        title: "安装 Homebrew（已安装可跳过）",
+        command: '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"',
+      },
+      {
+        title: "安装 Node.js 与 pnpm（先照 Homebrew 安装结尾的提示把 brew 加入 PATH）",
+        command: "brew install node pnpm",
+      },
       {
         title: "克隆并构建（新开一个终端，让上面装的工具生效）",
         command: "git clone https://github.com/xltxb/KiteTerm.git && cd KiteTerm && pnpm install:desktop && pnpm tauri build",

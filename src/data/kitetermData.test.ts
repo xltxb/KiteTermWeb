@@ -26,3 +26,15 @@ describe("下载区构建命令(#5)", () => {
     }
   });
 });
+
+// #13 审查意见:干净的 macOS 没有 Homebrew,直接 brew install 会 command not found
+describe("macOS 用到 Homebrew 前先安装它", () => {
+  it("第一次用 brew 之前,有一步安装 Homebrew", () => {
+    const cmds = DOWNLOADS.find((d) => d.id === "macos")!.commands.map((c) => c.command);
+    const firstBrewUse = cmds.findIndex((c) => /(^|[;&|]\s*)brew\s/.test(c));
+    expect(firstBrewUse).toBeGreaterThanOrEqual(0);
+    const installer = cmds.findIndex((c) => c.includes("Homebrew/install"));
+    expect(installer).toBeGreaterThanOrEqual(0);
+    expect(installer).toBeLessThan(firstBrewUse);
+  });
+});
