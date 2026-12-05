@@ -174,7 +174,7 @@ export const FEATURES: readonly FeatureCard[] = [
     icon: Cable,
     title: "端口转发与隧道",
     description: "本地 / 远程 / SOCKS5 动态三种转发，实时流量统计，应用启动时自动恢复已启用规则。",
-    points: ["L · R · D 三类实转发", "每条规则独立的上下行计数"],
+    points: ["L · R · D 三类实转发", "SSH 断线后自动重连", "每条规则独立的上下行计数"],
     size: "normal",
   },
   {
@@ -232,7 +232,7 @@ export interface CompareRow {
 
 export const FORWARD_COMPARE: readonly CompareRow[] = [
   { aspect: "建立隧道", manual: "记住并手敲 ssh -L 8080:10.0.3.7:80 …", kiteterm: "表单填端口与目标，保存即生效" },
-  { aspect: "断线之后", manual: "隧道跟着断，得重新敲一遍", kiteterm: "随会话自动重连，规则不丢" },
+  { aspect: "断线之后", manual: "隧道跟着断，得重新敲一遍", kiteterm: "SSH 断线后自动重连，规则不用重配" },
   { aspect: "重启电脑", manual: "全部重来", kiteterm: "启动时自动恢复已启用的规则" },
   { aspect: "看流量", manual: "无从得知", kiteterm: "每条规则实时上下行计数" },
   { aspect: "换台电脑", manual: "笔记里翻命令", kiteterm: "规则随端到端加密同步过来" },
@@ -291,12 +291,24 @@ export const DOWNLOADS: readonly PlatformDownload[] = [
   {
     id: "macos",
     label: "macOS",
-    requirement: "从源码构建需 Rust 工具链、Node.js 与 pnpm",
+    requirement: "从源码构建需 Xcode 命令行工具、Rust、Node.js 与 pnpm；下面用 Homebrew 安装 Node.js 与 pnpm，已装 Homebrew 可跳过第二步",
     installerLabel: "下载 .dmg",
     commands: [
-      { title: "准备工具链", command: "xcode-select --install && curl https://sh.rustup.rs -sSf | sh" },
       {
-        title: "克隆并构建",
+        title: "安装 Xcode 命令行工具与 Rust",
+        command: "xcode-select --install; curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y",
+      },
+      {
+        // 干净的 macOS 没有 Homebrew,直接 brew install 会 command not found(PR #13 审查意见)
+        title: "安装 Homebrew（已安装可跳过）",
+        command: '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"',
+      },
+      {
+        title: "安装 Node.js 与 pnpm（先照 Homebrew 安装结尾的提示把 brew 加入 PATH）",
+        command: "brew install node pnpm",
+      },
+      {
+        title: "克隆并构建（新开一个终端，让上面装的工具生效）",
         command: "git clone https://github.com/xltxb/KiteTerm.git && cd KiteTerm && pnpm install:desktop && pnpm tauri build",
       },
     ],
@@ -304,12 +316,18 @@ export const DOWNLOADS: readonly PlatformDownload[] = [
   {
     id: "windows",
     label: "Windows",
-    requirement: "Windows 10 / 11 · 依赖系统 WebView2(一般已自带)· 构建需 Rust、Node.js 与 pnpm",
+    requirement: "Windows 10 / 11 · 依赖系统 WebView2（一般已自带）· 构建需 Rust、Node.js 与 pnpm",
     installerLabel: "下载 .msi",
     commands: [
-      { title: "准备工具链", command: "winget install Rustlang.Rustup Microsoft.VisualStudio.2022.BuildTools" },
       {
-        title: "克隆并构建",
+        // 不带 VCTools 工作负载的话,Rust 的 MSVC 工具链找不到 link.exe,编译会失败
+        title: "安装 Rust 与 C++ 构建工具",
+        command:
+          'winget install --id Rustlang.Rustup -e; winget install --id Microsoft.VisualStudio.2022.BuildTools -e --override "--quiet --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"',
+      },
+      { title: "安装 Node.js 与 pnpm", command: "winget install --id OpenJS.NodeJS.LTS -e; winget install --id pnpm.pnpm -e" },
+      {
+        title: "克隆并构建（新开一个终端，让上面装的工具生效）",
         command: "git clone https://github.com/xltxb/KiteTerm.git; cd KiteTerm; pnpm install:desktop; pnpm tauri build",
       },
     ],

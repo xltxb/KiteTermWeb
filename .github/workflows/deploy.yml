@@ -12,9 +12,10 @@ permissions:
   pages: write
   id-token: write
 
+# 同一时间只跑一个发布;新的推送排队等待,不中断正在进行的生产发布(与 GitHub 官方 Pages 模板一致)
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -28,6 +29,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      - run: pnpm test
       - run: pnpm build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -65,6 +65,8 @@ body {
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+  /* 入场结束后释放合成层:常驻 will-change 会让页面上一直挂着几十个图层,拖慢低端手机的滚动 */
+  will-change: auto;
 }
 
 /* ---------------------------------------------------------------------------
@@ -75,7 +77,7 @@ body {
   background: linear-gradient(180deg, rgb(14 21 40 / 0.82), rgb(11 16 32 / 0.82));
   border: 1px solid var(--color-line);
   border-radius: 1rem;
-  backdrop-filter: blur(6px);
+  /* 不用 backdrop-filter:卡片背景本身就是近乎不透明的渐变,模糊几乎看不出,却很耗性能 */
   transition:
     border-color 0.3s ease,
     box-shadow 0.3s ease,
