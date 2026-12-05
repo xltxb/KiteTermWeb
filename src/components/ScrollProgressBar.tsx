@@ -24,7 +24,12 @@ export function ScrollProgressBar() {
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    // 页面本身变长变短(FAQ 展开、排障演练出现)既不触发 scroll 也不触发 resize,
+    // 不观察 body 的尺寸的话,进度条要等下一次滚动才对
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(onScroll);
+    ro?.observe(document.body);
     return () => {
+      ro?.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);

@@ -8,12 +8,15 @@ import {
   type TerminalTabId,
 } from "../data/kitetermData";
 import { usePrefersReducedMotion } from "../hooks/useScrollReveal";
+import { useTabList } from "../hooks/useTabList";
 
 const TAB_ICONS: Record<TerminalTabId, LucideIcon> = {
   ssh: SquareTerminal,
   ai: Bot,
   sftp: FolderSync,
 };
+
+const TAB_IDS: readonly TerminalTabId[] = TERMINAL_TABS.map((t) => t.id);
 
 const TYPE_MS = 34; // 敲一个字符
 const AFTER_PROMPT_MS = 260; // 敲完命令后「回车」的停顿
@@ -88,6 +91,7 @@ function TerminalBody({ lines }: { lines: readonly TerminalLine[] }) {
 
 function TerminalPreview() {
   const [active, setActive] = useState<TerminalTabId>("ssh");
+  const tabProps = useTabList(TAB_IDS, active, setActive);
   const tab: TerminalTab = TERMINAL_TABS.find((t) => t.id === active) ?? TERMINAL_TABS[0]!;
 
   return (
@@ -116,6 +120,7 @@ function TerminalPreview() {
               aria-selected={selected}
               aria-controls="term-panel"
               onClick={() => setActive(t.id)}
+              {...tabProps(t.id)}
               className={`inline-flex items-center gap-1.5 rounded-t-lg border-x border-t px-3 py-2 text-xs transition-colors ${
                 selected
                   ? "border-line-strong bg-panel text-cyber"
@@ -169,7 +174,7 @@ export function HeroSection() {
               在 GitHub 查看源码
             </a>
           </div>
-          <p className="mt-6 text-xs text-ink-faint">本地功能无需注册 · 凭据只留在你的设备上</p>
+          <p className="mt-6 text-xs text-ink-faint">本地功能无需注册 · 同步数据端到端加密，平台只见密文</p>
         </div>
 
         <TerminalPreview />

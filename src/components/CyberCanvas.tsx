@@ -14,6 +14,27 @@ const LINK_DIST = 140; // 两个粒子相距小于它时连线
 const GRID_PARALLAX = 0.12; // 网格随滚动的位移比例
 const PARTICLE_PARALLAX = 0.05; // 粒子层随滚动的位移比例（比网格慢，产生纵深）
 
+export interface CanvasSize {
+  width: number;
+  height: number;
+}
+
+/** 高度变化超过这个比例才重新生成粒子 */
+const RESEED_HEIGHT_RATIO = 0.25;
+
+/**
+ * 窗口尺寸变化后要不要重新随机生成粒子。
+ *
+ * 手机滚动时地址栏收起 / 展开会触发 resize,但只是高度变了十几个百分点 —— 这时重新生成,
+ * 整个背景会突然换一套布局。所以只在首次绘制、宽度变化(转屏、拖窗口)或高度变化很大时
+ * 重新生成;其余情况保留现有粒子,只把跑到画布外的收回来。
+ */
+export function shouldReseed(prev: CanvasSize | null, next: CanvasSize): boolean {
+  if (!prev) return true;
+  if (prev.width !== next.width) return true;
+  return Math.abs(next.height - prev.height) / prev.height > RESEED_HEIGHT_RATIO;
+}
+
 function createParticles(width: number, height: number): Particle[] {
   // 按面积取数量，小屏少一些，上限防止大屏卡顿
   const count = Math.min(90, Math.round((width * height) / 22000));
@@ -44,6 +65,7 @@ export function CyberCanvas() {
     let width = 0;
     let height = 0;
     let particles: Particle[] = [];
+    let seededSize: CanvasSize | null = null;
     let frame = 0;
     let running = false;
 
@@ -56,7 +78,14 @@ export function CyberCanvas() {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      particles = createParticles(width, height);
+      const size = { width, height };
+      if (shouldReseed(seededSize, size)) {
+        particles = createParticles(width, height);
+        seededSize = size;
+      } else {
+        // 只是高度小幅变化:保留粒子,把落到画布外的收回来
+        for (const p of particles) p.y = Math.min(Math.max(p.y, 0), height);
+      }
     };
 
     const draw = () => {
