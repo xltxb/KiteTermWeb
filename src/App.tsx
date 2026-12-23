@@ -9,6 +9,7 @@ import { ScrollProgressBar } from "./components/ScrollProgressBar";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { WorkflowShowcase } from "./components/WorkflowShowcase";
+import { BENCHMARK_IS_PLACEHOLDER } from "./data/kitetermData";
 
 export default function App() {
   return (
@@ -21,7 +22,7 @@ export default function App() {
         <MetricsBar />
         <BentoFeatures />
         <WorkflowShowcase />
-        <BenchmarkSection />
+        {!BENCHMARK_IS_PLACEHOLDER && <BenchmarkSection />}
         <DownloadSection />
         <FaqSection />
       </main>

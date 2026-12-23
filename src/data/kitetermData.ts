@@ -2,8 +2,8 @@
  * 官网的全部文案与数据。组件只负责呈现，改文案、改数字都在这里。
  *
  * 取材原则：功能描述以 KiteTerm 仓库 README「功能对照（PRD F1–F10）」为准，只写已实现的；
- * 规划中的能力明确标注 `planned`。性能基准目前没有实测，数据标为 `placeholder`,
- * 页面上会显示「示意数据」—— 拿到实测结果后替换数字并把 `placeholder` 改为 false。
+ * 规划中的能力明确标注 `planned`。性能基准目前没有实测，整个区块不展示 ——
+ * 拿到实测结果后替换 `BENCHMARKS` 的数字，并把 `BENCHMARK_IS_PLACEHOLDER` 改为 false。
  */
 import type { LucideIcon } from "lucide-react";
 import {
@@ -33,10 +33,13 @@ export interface NavLink {
   label: string;
 }
 
+/** 性能基准还是示意数据、尚未实测。为 true 时官网不展示性能区块，也不出现导航入口 */
+export const BENCHMARK_IS_PLACEHOLDER: boolean = true;
+
 export const NAV_LINKS: readonly NavLink[] = [
   { href: "#features", label: "核心能力" },
   { href: "#workflow", label: "工作流" },
-  { href: "#benchmark", label: "性能" },
+  ...(BENCHMARK_IS_PLACEHOLDER ? [] : [{ href: "#benchmark", label: "性能" } as const]),
   { href: "#download", label: "下载" },
   { href: "#faq", label: "常见问题" },
 ];
@@ -256,7 +259,6 @@ export interface BenchmarkMetric {
  * ⚠️ 示意数据，尚未实测。对比对象是泛称的「典型 Electron 终端」，不指向任何具体产品。
  * 实测后替换数字，并把 BENCHMARK_IS_PLACEHOLDER 改为 false。
  */
-export const BENCHMARK_IS_PLACEHOLDER = true;
 export const BENCHMARK_BASELINE_LABEL = "典型 Electron 终端";
 
 export const BENCHMARKS: readonly BenchmarkMetric[] = [
@@ -309,7 +311,7 @@ export const DOWNLOADS: readonly PlatformDownload[] = [
       },
       {
         title: "克隆并构建（新开一个终端，让上面装的工具生效）",
-        command: "git clone https://github.com/xltxb/KiteTerm.git && cd KiteTerm && pnpm install:desktop && pnpm tauri build",
+        command: "git clone https://github.com/xltxb/KiteTerm.git && cd KiteTerm && pnpm install:desktop && pnpm tauri:build",
       },
     ],
   },
@@ -328,7 +330,7 @@ export const DOWNLOADS: readonly PlatformDownload[] = [
       { title: "安装 Node.js 与 pnpm", command: "winget install --id OpenJS.NodeJS.LTS -e; winget install --id pnpm.pnpm -e" },
       {
         title: "克隆并构建（新开一个终端，让上面装的工具生效）",
-        command: "git clone https://github.com/xltxb/KiteTerm.git; cd KiteTerm; pnpm install:desktop; pnpm tauri build",
+        command: "git clone https://github.com/xltxb/KiteTerm.git; cd KiteTerm; pnpm install:desktop; pnpm tauri:build",
       },
     ],
   },

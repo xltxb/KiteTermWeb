@@ -19,10 +19,11 @@ describe("下载区构建命令(#5)", () => {
     expect(allCommands("windows")).toContain("Microsoft.VisualStudio.Workload.VCTools");
   });
 
-  it("安装工具链的步骤排在克隆构建之前", () => {
+  // 直接用 pnpm tauri build 打出来的包不含 kite 命令行,MCP 接入用不了
+  it("安装工具链的步骤排在克隆构建之前,且用会打包 kite 的 tauri:build", () => {
     for (const d of DOWNLOADS) {
       const last = d.commands[d.commands.length - 1]!;
-      expect(last.command).toContain("pnpm tauri build");
+      expect(last.command).toMatch(/pnpm tauri:build$/);
     }
   });
 });
