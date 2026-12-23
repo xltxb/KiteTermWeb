@@ -1,6 +1,6 @@
 import type { MouseEvent } from "react";
-import { Check } from "lucide-react";
-import { FEATURES, type FeatureCard } from "../data/kitetermData";
+import { Check, Hammer } from "lucide-react";
+import { FEATURES, ROADMAP, type FeatureCard } from "../data/kitetermData";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -40,7 +40,7 @@ export function BentoFeatures() {
       <SectionHeading
         eyebrow="Core Capabilities"
         title="一个窗口，装下整套远程工作台"
-        description="会话、文件、隧道、监控、同步，再加一个懂分寸的 AI —— 每一块都为日常运维的高频动作设计。"
+        description="会话、文件、隧道、监控、证书、同步，再加一个懂分寸的 AI —— 每一块都为日常运维的高频动作设计。"
       />
       <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2 lg:grid-cols-3">
         {FEATURES.map((f, i) => (
@@ -49,6 +49,28 @@ export function BentoFeatures() {
           </Reveal>
         ))}
       </div>
+      <Reveal className="mx-auto mt-4 max-w-6xl">
+        <div className="flex flex-col gap-4 rounded-2xl border border-dashed border-line-strong p-5 md:flex-row md:items-start md:gap-6">
+          <p className="inline-flex shrink-0 items-center gap-2 font-mono text-xs tracking-[0.2em] text-ink-faint uppercase">
+            <Hammer size={14} aria-hidden="true" />
+            开发中
+          </p>
+          <ul className="grid flex-1 gap-4 md:grid-cols-2">
+            {ROADMAP.map((r) => {
+              const Icon = r.icon;
+              return (
+                <li key={r.title} className="flex gap-3">
+                  <Icon size={18} className="mt-0.5 shrink-0 text-ink-faint" aria-hidden="true" />
+                  <div>
+                    <div className="text-sm font-medium text-ink">{r.title}</div>
+                    <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">{r.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </Reveal>
     </section>
   );
 }

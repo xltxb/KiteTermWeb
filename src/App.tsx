@@ -1,4 +1,5 @@
 import { BenchmarkSection } from "./components/BenchmarkSection";
+import { AgentSection } from "./components/AgentSection";
 import { BentoFeatures } from "./components/BentoFeatures";
 import { CyberCanvas } from "./components/CyberCanvas";
 import { DownloadSection } from "./components/DownloadSection";
@@ -21,6 +22,7 @@ export default function App() {
         <HeroSection />
         <MetricsBar />
         <BentoFeatures />
+        <AgentSection />
         <WorkflowShowcase />
         {!BENCHMARK_IS_PLACEHOLDER && <BenchmarkSection />}
         <DownloadSection />

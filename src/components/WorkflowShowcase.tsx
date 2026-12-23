@@ -8,6 +8,7 @@ import {
   type LogLine,
 } from "../data/kitetermData";
 import { usePrefersReducedMotion, useScrollReveal } from "../hooks/useScrollReveal";
+import { useStepper } from "../hooks/useStepper";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -21,22 +22,6 @@ const LEVEL_STYLE: Record<LogLine["level"], string> = {
 };
 
 type DiagPhase = "idle" | "running" | "done";
-
-/**
- * 每隔 `interval` 毫秒把计数加一，直到 `total`。`active` 为 false 时不走；
- * 减少动态效果时直接返回 `total`。
- */
-function useStepper(total: number, active: boolean, interval: number): number {
-  const reduced = usePrefersReducedMotion();
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    if (!active || reduced || count >= total) return;
-    const t = window.setTimeout(() => setCount((c) => c + 1), interval);
-    return () => window.clearTimeout(t);
-  }, [active, reduced, count, total, interval]);
-  if (!active) return 0;
-  return reduced ? total : count;
-}
 
 /** 排障演练：点按钮后依次出现诊断结论；演练过一次可以重来 */
 function Diagnosis({ run }: { run: number }) {

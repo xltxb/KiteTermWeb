@@ -156,8 +156,8 @@ export function HeroSection() {
             <span className="text-gradient">装进一个终端。</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            多标签会话、可视化 SFTP、端口转发、服务器监控与端到端加密云同步，再加一个懂分寸的 AI 终端助手。
-            你日常要开五个工具做的事，这里一个窗口搞定。
+            多标签会话、SFTP 与远程编辑、端口转发、服务器监控与端到端加密云同步。AI 能在终端里分步排障，
+            Claude Code、Codex 也能借你已连上的会话干活 —— 写操作永远等你批准。
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#download" className="btn-primary inline-flex h-12 items-center gap-2 rounded-xl px-6 font-medium">
@@ -174,7 +174,7 @@ export function HeroSection() {
               在 GitHub 查看源码
             </a>
           </div>
-          <p className="mt-6 text-xs text-ink-faint">本地功能无需注册 · 同步数据端到端加密，平台只见密文</p>
+          <p className="mt-6 text-xs text-ink-faint">本地功能无需注册 · 同步数据端到端加密，平台只见密文 · 私钥不交给任何 AI</p>
         </div>
 
         <TerminalPreview />
