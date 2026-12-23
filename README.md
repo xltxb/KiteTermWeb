@@ -20,7 +20,7 @@ src/
     MetricsBar.tsx                 核心指标,进入视口时数字递增
     BentoFeatures.tsx              核心能力 Bento 网格
     WorkflowShowcase.tsx           日志流 + AI 一键排障演练;端口转发对比
-    BenchmarkSection.tsx           性能基准对比
+    BenchmarkSection.tsx           性能基准对比(没有实测数据时不展示)
     DownloadSection.tsx            macOS / Windows 切换,一键复制命令
     FaqSection.tsx                 折叠问答
     Reveal.tsx / SectionHeading.tsx  通用包装
@@ -56,6 +56,6 @@ pnpm preview      # 预览构建产物
 - 所有文案与数字都在 `src/data/kitetermData.ts`,组件只负责呈现。
 - 功能描述以 KiteTerm 仓库 README 的「功能对照(PRD F1–F10)」为准,产品有变更时同步更新。
 - 发布安装包后把 `INSTALLERS_RELEASED` 改为 `true`,下载按钮会去掉「尚未发布」提示。
-- **性能基准目前是示意数据**:拿到实测结果后替换 `BENCHMARKS` 的数字,并把
-  `BENCHMARK_IS_PLACEHOLDER` 改为 `false`,页面上的「示意数据」提示会随之消失。
+- **性能基准目前是示意数据,整个区块与导航入口都不展示**:拿到实测结果后替换 `BENCHMARKS` 的数字,并把
+  `BENCHMARK_IS_PLACEHOLDER` 改为 `false`,区块会自动出现。
 - 统一堡垒机与集中凭证网关尚在规划中,FAQ 里如实写明;上线后再补进功能区。

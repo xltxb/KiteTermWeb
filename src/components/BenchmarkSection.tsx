@@ -1,8 +1,6 @@
-import { FlaskConical } from "lucide-react";
 import {
   BENCHMARKS,
   BENCHMARK_BASELINE_LABEL,
-  BENCHMARK_IS_PLACEHOLDER,
   type BenchmarkMetric,
 } from "../data/kitetermData";
 import { useCountUp, useScrollReveal } from "../hooks/useScrollReveal";
@@ -100,12 +98,6 @@ export function BenchmarkSection() {
         title="原生内核，轻快不占地"
         description="基于 Tauri 与 Rust，界面用系统 WebView，不随包附带整套浏览器 —— 启动、内存与输入响应都更克制。"
       />
-      {BENCHMARK_IS_PLACEHOLDER && (
-        <p className="mx-auto mb-6 flex max-w-6xl items-center justify-center gap-2 text-center text-xs text-warn">
-          <FlaskConical size={14} aria-hidden="true" />
-          以下为示意数据，尚未实测；正式数据以发布时的基准测试为准。
-        </p>
-      )}
       <div
         ref={ref}
         className={`reveal mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4 ${visible ? "is-visible" : ""}`}
